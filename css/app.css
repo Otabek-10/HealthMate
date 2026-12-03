@@ -1019,20 +1019,21 @@ input:focus-visible {
 
 .suggest {
   display: flex;
-  gap: 10px;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: 8px;
   padding-bottom: 12px;
 }
 
 .suggest button {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  max-width: 100%;
   padding: 8px 14px;
   border-radius: 99px;
   border: 1px solid #d6e6fb;
   background: #fff;
   font-size: 12px;
   color: var(--muted);
-  white-space: nowrap;
+  text-align: left;
 }
 
 .suggest button:hover {
@@ -1548,6 +1549,7 @@ input:focus-visible {
 
 .bar-col {
   flex: 1 1 0;
+  min-width: 0;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -1849,21 +1851,27 @@ input:focus-visible {
 }
 
 .meal-remove {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 26px;
-  height: 26px;
-  border: 0;
-  border-radius: 8px;
-  background: #f1f5fb;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  align-self: center;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #dbe3ef;
+  border-radius: 9px;
+  background: #fff;
   color: var(--muted);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 
 .meal-remove:hover {
   background: #fee2e2;
+  border-color: #fca5a5;
   color: #dc2626;
 }
 
@@ -1884,4 +1892,143 @@ input:focus-visible {
 
 .meal.is-new {
   animation: meal-pop 0.35s ease;
+}
+
+
+/* ---------- HISOBOTLAR: kun tanlash ---------- */
+.bar-col {
+  cursor: pointer;
+}
+
+.bar-col:hover .b:not(.hi) {
+  background: #c9dcfb;
+}
+
+.line-dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #2563eb;
+  box-shadow: 0 4px 10px rgba(15, 27, 61, 0.2);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+
+/* =====================================================
+   KUNLIK ODATLAR (tracker.html) — moslashuvchan setka
+   ===================================================== */
+.g-track {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+@media (max-width: 1180px) {
+  .g-track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 20px;
+  }
+
+  .water-body {
+    justify-content: center;
+    gap: 22px;
+  }
+
+  .water-info {
+    flex-basis: 100%;
+  }
+
+  .glass {
+    width: 36px;
+    height: 40px;
+  }
+
+  .water-info .btn {
+    width: 100%;
+  }
+
+  .sleep-row {
+    flex-wrap: wrap;
+  }
+
+  .sleep-row .pct {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .act-item .v {
+    white-space: nowrap;
+  }
+}
+
+
+/* ---------- Taom qo'shish oynasida rasm ---------- */
+.photo-pick {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.photo-pick .btn {
+  height: 48px;
+  flex: 0 0 auto;
+}
+
+.photo-prev {
+  width: 64px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #d6e6fb;
+}
+
+.photo-prev[hidden] {
+  display: none;
+}
+
+.meal-modal-box {
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+/* ---------- Taom rasmi kartochkada to'liq ko'rinadi ---------- */
+.meal-img {
+  position: relative;
+}
+
+.meal-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Yillik grafik telefonda sig'sin ---------- */
+.bars {
+  min-width: 0;
+}
+
+.bar-col span {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+@media (max-width: 640px) {
+  .bars {
+    gap: 4px;
+    padding: 0;
+  }
+
+  .bar-col span {
+    font-size: 9px;
+  }
 }

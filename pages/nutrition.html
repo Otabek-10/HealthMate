@@ -11,6 +11,9 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     />
     <link rel="stylesheet" href="../css/app.css" />
+      <link rel="stylesheet" href="../css/topbar.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <script src="../js/theme.js"></script>
   </head>
   <body>
     <div class="app">
@@ -454,7 +457,7 @@
               <div class="meals">
                 <article class="meal">
                   <div class="meal-img">
-                    <!-- Rasm qo‘shish: <img src="../images/nonushta.jpg" alt="Avokadoli tuxum va non" loading="lazy" /> -->
+                    <img src="https://images.unsplash.com/photo-1755364254450-00a7efd8ac45?auto=format&fit=crop&w=400&q=70" alt="Avokadoli tuxum va non" loading="lazy" onerror="this.remove()" />
                     <span style="color: rgba(255, 255, 255, 0.95)"
                       ><svg
                         width="34"
@@ -494,7 +497,7 @@
                 </article>
                 <article class="meal">
                   <div class="meal-img g2">
-                    <!-- Rasm qo‘shish: <img src="../images/tushlik.jpg" alt="Tovuqli sabzavot salati" loading="lazy" /> -->
+                    <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=400&q=70" alt="Tovuqli sabzavot salati" loading="lazy" onerror="this.remove()" />
                     <span style="color: rgba(255, 255, 255, 0.95)"
                       ><svg
                         width="34"
@@ -534,7 +537,7 @@
                 </article>
                 <article class="meal">
                   <div class="meal-img g3">
-                    <!-- Rasm qo‘shish: <img src="../images/kechki-ovqat.jpg" alt="Losos va bug‘da pishgan sabzavot" loading="lazy" /> -->
+                    <img src="https://images.unsplash.com/photo-1748712911627-20b1ba5f59ac?auto=format&fit=crop&w=400&q=70" alt="Losos va bug‘da pishgan sabzavot" loading="lazy" onerror="this.remove()" />
                     <span style="color: rgba(255, 255, 255, 0.95)"
                       ><svg
                         width="34"
@@ -576,7 +579,7 @@
                 </article>
                 <article class="meal">
                   <div class="meal-img g4">
-                    <!-- Rasm qo‘shish: <img src="../images/yengil-tamaddi.jpg" alt="Yunon yogurti va rezavorlar" loading="lazy" /> -->
+                    <img src="https://images.unsplash.com/photo-1504708706948-13d6cbba4062?auto=format&fit=crop&w=400&q=70" alt="Yunon yogurti va rezavorlar" loading="lazy" onerror="this.remove()" />
                     <span style="color: rgba(255, 255, 255, 0.95)"
                       ><svg
                         width="34"
@@ -686,18 +689,11 @@
       </div>
     </div>
 
-    <!-- TAOM QO'SHISH OYNASI -->
+    <!-- 1) TAOM QO'SHISH OYNASI (faqat vaqti va nomi) -->
     <div class="meal-modal" id="meal-modal" hidden>
-      <div
-        class="meal-modal-box"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="meal-title"
-      >
+      <div class="meal-modal-box" role="dialog" aria-modal="true" aria-labelledby="meal-title">
         <h2 class="meal-modal-title" id="meal-title">Taom qo‘shish</h2>
-        <p class="meal-modal-text">
-          Bugun iste’mol qilgan taomingizni kiriting.
-        </p>
+        <p class="meal-modal-text">Taom nomini kiriting va xohlasangiz rasm qo‘shing.</p>
         <form class="meal-form" novalidate>
           <label
             >Ovqat vaqti
@@ -710,42 +706,63 @@
           </label>
           <label
             >Taom nomi
-            <input
-              type="text"
-              name="nomi"
-              placeholder="Masalan: Tovuqli sendvich"
-              required
-            />
+            <input type="text" name="nomi" placeholder="Masalan: Osh, Tovuqli sendvich, Olma" required />
+          </label>
+          <div class="photo-pick">
+            <input type="file" id="meal-photo" accept="image/*" hidden />
+            <button class="btn btn-soft" type="button" data-photo-pick>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+              <span data-photo-label>Taom rasmini tanlash</span>
+            </button>
+            <img class="photo-prev" alt="Tanlangan taom rasmi" hidden />
+          </div>
+          <p class="meal-error" role="alert"></p>
+          <div class="meal-actions">
+            <button class="btn btn-soft" type="button" data-meal-cancel>Bekor qilish</button>
+            <button class="btn" type="submit">Davom etish</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 2) RASM KIRITISHNI XOHLAYSIZMI? -->
+    <div class="meal-modal" id="meal-ask" hidden>
+      <div class="meal-modal-box" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+        <h2 class="meal-modal-title" id="ask-title">Rasm kiritishni xohlaysizmi?</h2>
+        <p class="meal-modal-text">
+          Rasm qo‘shsangiz, kaloriya va oqsil avtomatik hisoblanadi. “Yo‘q” desangiz,
+          gramm, kaloriya va oqsilni o‘zingiz kiritasiz.
+        </p>
+        <div class="meal-actions" style="margin-top: 22px">
+          <button class="btn btn-soft" type="button" data-ask-no>Yo‘q, qo‘lda kiritaman</button>
+          <button class="btn" type="button" data-ask-yes>Ha, rasm qo‘shaman</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3) RASM VA QIYMATLAR (shart) -->
+    <div class="meal-modal" id="meal-detail" hidden>
+      <div class="meal-modal-box" role="dialog" aria-modal="true" aria-labelledby="det-title">
+        <h2 class="meal-modal-title" id="det-title">Taom qiymatlari</h2>
+        <p class="meal-modal-text">Gramm, kaloriya va oqsilni kiriting. Hammasi shart.</p>
+        <form class="meal-form" novalidate>
+          <label
+            >Vazni (gramm)
+            <input type="number" name="gram" placeholder="Masalan: 250" min="1" max="3000" required />
           </label>
           <div class="meal-row">
             <label
               >Kaloriya (kkal)
-              <input
-                type="number"
-                name="kkal"
-                placeholder="350"
-                min="1"
-                max="3000"
-                required
-              />
+              <input type="number" name="kkal" placeholder="350" min="1" max="3000" required />
             </label>
             <label
               >Oqsil (g)
-              <input
-                type="number"
-                name="oqsil"
-                placeholder="20"
-                min="0"
-                max="300"
-                required
-              />
+              <input type="number" name="oqsil" placeholder="20" min="0" max="300" step="0.1" required />
             </label>
           </div>
           <p class="meal-error" role="alert"></p>
           <div class="meal-actions">
-            <button class="btn btn-soft" type="button" data-meal-cancel>
-              Bekor qilish
-            </button>
+            <button class="btn btn-soft" type="button" data-det-cancel>Bekor qilish</button>
             <button class="btn" type="submit">Qo‘shish</button>
           </div>
         </form>

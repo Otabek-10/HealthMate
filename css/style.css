@@ -1417,3 +1417,148 @@ html {
   cursor: pointer;
   box-shadow: 0 10px 24px rgba(37, 99, 235, 0.3);
 }
+
+/* =====================================================
+   MOBIL MOSLASHUV (bosh sahifa)
+   ===================================================== */
+@media (max-width: 640px) {
+  .main {
+    padding: 48px 20px 30px;
+  }
+
+  .hero-right {
+    padding: 22px 0 34px;
+  }
+
+  .mockup {
+    min-height: 0;
+    border-radius: 22px;
+  }
+
+  /* kichik ekranda mockup ichidagi yon panel yashiriladi */
+  .mockup .sidebar {
+    display: none;
+  }
+
+  .dash {
+    padding: 18px 16px 16px;
+  }
+
+  .score {
+    padding: 16px;
+    min-height: 0;
+  }
+
+  .score-num {
+    font-size: 34px;
+  }
+
+  .ring {
+    width: 60px;
+    height: 60px;
+    flex: 0 0 60px;
+  }
+
+  .ring svg {
+    width: 60px;
+    height: 60px;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 12px 10px;
+  }
+
+  .stat-value {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+
+  .float-top {
+    top: 0;
+    right: 6px;
+    padding: 10px 14px 10px 12px;
+  }
+
+  .float-bottom {
+    left: 6px;
+    bottom: 6px;
+    padding: 10px 16px 10px 10px;
+  }
+
+  .float-icon-green,
+  .float-icon-blue {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 520px) {
+  .header {
+    padding: 8px 20px 0;
+  }
+
+  .header-actions {
+    gap: 14px;
+  }
+
+  .btn-signup {
+    height: 42px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  .features,
+  .ai-section,
+  .reviews {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* AI banner: aylanalar kesilib ketmasligi uchun kichraytirilgan */
+  .ai-visual {
+    flex: 0 0 auto;
+    width: 190px;
+    height: 190px;
+    transform: none;
+  }
+
+  .ai-ring-1 {
+    width: 190px;
+    height: 190px;
+  }
+
+  .ai-ring-2 {
+    width: 160px;
+    height: 160px;
+  }
+
+  .ai-core {
+    width: 124px;
+    height: 124px;
+  }
+
+  .ai-core svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ai-banner {
+    gap: 24px;
+  }
+
+  .numbers-inner {
+    padding: 28px 16px;
+  }
+
+  .num-item {
+    padding: 0 8px;
+  }
+
+  .num-value {
+    font-size: 24px;
+  }
+}

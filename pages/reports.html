@@ -11,6 +11,9 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     />
     <link rel="stylesheet" href="../css/app.css" />
+      <link rel="stylesheet" href="../css/topbar.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <script src="../js/theme.js"></script>
   </head>
   <body>
     <div class="app">
@@ -311,7 +314,7 @@
               <div>
                 <div class="lbl">Umumiy salomatlik ko‘rsatkichi</div>
                 <div class="t">Juda yaxshi natija!</div>
-                <div class="d">O‘tgan haftaga nisbatan <b>+6 ball</b></div>
+                <div class="d">O‘tgan <span data-per-to>haftaga</span> nisbatan <b data-r="score">+6 ball</b></div>
               </div>
             </article>
             <article class="card rep-stat">
@@ -332,8 +335,8 @@
                   /></svg
               ></span>
               <div class="lbl">Suv iste’moli</div>
-              <div class="v">+12%</div>
-              <div class="s">O‘tgan haftadan yaxshi</div>
+              <div class="v" data-r="water">+12%</div>
+              <div class="s">O‘tgan <span data-per-from>haftadan</span> yaxshi</div>
             </article>
             <article class="card rep-stat">
               <span class="ic ic-purple"
@@ -353,8 +356,8 @@
                   /></svg
               ></span>
               <div class="lbl">Uyqu sifati</div>
-              <div class="v">+8%</div>
-              <div class="s">O‘tgan haftadan yaxshi</div>
+              <div class="v" data-r="sleep">+8%</div>
+              <div class="s">O‘tgan <span data-per-from>haftadan</span> yaxshi</div>
             </article>
             <article class="card rep-stat">
               <span class="ic ic-green"
@@ -375,8 +378,8 @@
                   /></svg
               ></span>
               <div class="lbl">Kunlik qadam</div>
-              <div class="v">+15%</div>
-              <div class="s">O‘tgan haftadan yaxshi</div>
+              <div class="v" data-r="steps">+15%</div>
+              <div class="s">O‘tgan <span data-per-from>haftadan</span> yaxshi</div>
             </article>
           </section>
 
@@ -385,16 +388,16 @@
               <div class="card-head">
                 <div>
                   <h2 class="card-title">Suv iste’moli</h2>
-                  <p class="card-sub">O‘rtacha 2.1 litr</p>
+                  <p class="card-sub" data-r="avgWater">O‘rtacha 2.1 litr</p>
                 </div>
-                <span class="pill">Kunlik</span>
+                <span class="pill" data-r="pill">Kunlik</span>
               </div>
               <div class="bars" data-bars="water"></div>
             </article>
             <article class="card">
               <div>
                 <h2 class="card-title">Uyqu sifati</h2>
-                <p class="card-sub">O‘rtacha 7s 18d</p>
+                <p class="card-sub" data-r="avgSleep">O‘rtacha 7s 18d</p>
               </div>
               <div class="chart-box" style="margin-top: 34px">
                 <div
@@ -411,14 +414,14 @@
             <article class="card">
               <div>
                 <h2 class="card-title">Kunlik qadamlar</h2>
-                <p class="card-sub">O‘rtacha 7 840</p>
+                <p class="card-sub" data-r="avgSteps">O‘rtacha 7 840</p>
               </div>
               <div class="bars teal" data-bars="steps"></div>
             </article>
             <article class="card">
               <div>
                 <h2 class="card-title">Sarflangan quvvat</h2>
-                <p class="card-sub">O‘rtacha 1 920 kkal</p>
+                <p class="card-sub" data-r="avgEnergy">O‘rtacha 1 920 kkal</p>
               </div>
               <div class="chart-box" style="margin-top: 34px">
                 <div
@@ -435,7 +438,7 @@
             <article class="card">
               <div>
                 <h2 class="card-title">Sog‘lom odatlar</h2>
-                <p class="card-sub">Haftalik bajarilish</p>
+                <p class="card-sub" data-r="habits">Haftalik bajarilish</p>
               </div>
               <div class="habits">
                 <div
@@ -509,12 +512,12 @@
                 ></span>
                 <div>
                   <h2 class="card-title" style="font-size: 14px">
-                    AI haftalik xulosasi
+                    <span data-r="aiTitle">AI haftalik xulosasi</span>
                   </h2>
-                  <p class="card-sub">12–18 may natijalari</p>
+                  <p class="card-sub" data-r="aiRange">12–18 may natijalari</p>
                 </div>
               </div>
-              <p>
+              <p data-r="aiText">
                 Bu hafta ajoyib natija ko‘rsatdingiz! Suv iste’moli va qadamlar
                 soni sezilarli oshdi. Keyingi hafta uyqu vaqtini bir xil
                 saqlashga e’tibor qarating.
