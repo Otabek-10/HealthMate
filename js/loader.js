@@ -47,7 +47,7 @@
   root.appendChild(el);
   root.classList.add("hm-loading");
 
-  var start = Date.now(), MIN = 3000, done = false;
+  var start = Date.now(), MIN = 2000, done = false;
   function hide() {
     if (done) return;
     done = true;
