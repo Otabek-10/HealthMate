@@ -951,8 +951,38 @@
     function norm(s) {
       return s.toLowerCase().replace(/[‘’ʻʼ`´']/g, "").replace(/\s+/g, " ");
     }
+    // rus va ingliz tilidagi so'zlarni o'zbekcha kalitga bog'laydi
+    var ALIAS = [
+      [/сон|спать|уснуть|бессонн|sleep|insomnia|bedtime/i, "uyqu"],
+      [/вод[аыуе]|пить|пью|water|drink|hydrat/i, "suv"],
+      [/бел[ок]|протеин|protein/i, "oqsil"],
+      [/ужин|dinner|supper/i, "kechki ovqat"],
+      [/завтрак|breakfast/i, "nonushta"],
+      [/перекус|снэк|snack/i, "gazak"],
+      [/калори|похуд|calor|lose weight|weight loss/i, "kaloriyani kamaytir"],
+      [/набрать вес|gain weight/i, "vazn ol"],
+      [/еда|питан|food|diet|meal|eat/i, "ovqatlan"],
+      [/тренир|упражн|workout|exercise|training|gym/i, "mashq"],
+      [/шаг|ходьб|steps|walking/i, "qadam"],
+      [/пресс|живот|abs|belly/i, "qorin"],
+      [/стресс|тревог|stress|anxiety/i, "stress"],
+      [/устал|усталость|энерги|tired|fatigue|energy/i, "charchoq"],
+      [/кофе|чай|coffee|tea/i, "kofe"],
+      [/дыхан|breath/i, "nafas"],
+      [/голов|болит|врач|doctor|headache|pain/i, "bosh ogri"],
+      [/витамин|vitamin/i, "vitamin"],
+      [/сахар|сладк|sugar|sweet/i, "shakar"],
+      [/привет|здравств|hello|hi\b|hey/i, "salom"],
+      [/спасибо|thank/i, "rahmat"]
+    ];
+    function expand(q) {
+      if (/[a-z]/i.test(q) === false && !/[а-яё]/i.test(q)) return q;
+      var extra = [];
+      ALIAS.forEach(function (p) { if (p[0].test(q)) extra.push(p[1]); });
+      return extra.length ? q + " " + extra.join(" ") : q;
+    }
     function answer(q) {
-      var low = norm(q);
+      var low = norm(expand(q));
       var best = null;
       var bestScore = 0;
       ANSWERS.forEach(function (it) {
@@ -1009,13 +1039,13 @@
       if (!suggestBox) return;
       var list = SUGGEST[key] || SUGGEST["default"];
       suggestBox.innerHTML = list
-        .map(function (t) { return '<button type="button">' + esc(t) + "</button>"; })
+        .map(function (t) { return '<button type="button" data-q="' + esc(t) + '">' + esc(t) + "</button>"; })
         .join("");
     }
     if (suggestBox) {
       suggestBox.addEventListener("click", function (e) {
         var b = e.target.closest ? e.target.closest("button") : null;
-        if (b) send(b.textContent.trim());
+        if (b) send(b.getAttribute("data-q") || b.textContent.trim());
       });
     }
 

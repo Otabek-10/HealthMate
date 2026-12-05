@@ -1392,3 +1392,41 @@ html[data-theme="dark"] .header-actions .theme-toggle {
   border-color: #25324d;
   color: #e6edfb;
 }
+
+/* ---------- Til tanlash tugmalari (UZ / RU / EN) ---------- */
+.lang-sw {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #eef3fb;
+  border: 1px solid #e1e9f5;
+  flex: 0 0 auto;
+}
+.lang-sw button {
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font: 700 12px/1 inherit;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.lang-sw button:hover { color: #0f1b3d; }
+.lang-sw button.is-on {
+  background: #fff;
+  color: #2563eb;
+  box-shadow: 0 2px 8px rgba(15, 27, 61, 0.1);
+}
+html[data-theme="dark"] .lang-sw { background: #101a2e; border-color: #25324d; }
+html[data-theme="dark"] .lang-sw button { color: #93a3bf; }
+html[data-theme="dark"] .lang-sw button:hover { color: #e6edfb; }
+html[data-theme="dark"] .lang-sw button.is-on { background: #1d2c4a; color: #7aa8ff; box-shadow: none; }
+@media (max-width: 640px) {
+  .lang-sw { padding: 3px; border-radius: 12px; }
+  .lang-sw button { padding: 7px 8px; font-size: 11px; }
+}
