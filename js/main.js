@@ -281,6 +281,14 @@
       var on = btn.classList.toggle("on");
       btn.innerHTML = on ? okSvg : plusSvg;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
+      // Tanlangan taomning kkal va oqsilini yuqoridagi jamiga qo'shish / ayirish
+      var card = btn.closest(".meal");
+      var meta = card && card.querySelector(".meal-meta");
+      var m = meta && meta.textContent.match(/(\d+(?:[.,]\d+)?)\s*kkal[^\d]*(\d+(?:[.,]\d+)?)\s*g\s*oqsil/i);
+      if (m && window.hmMealDelta) {
+        var sign = on ? 1 : -1;
+        window.hmMealDelta(sign * parseFloat(m[1].replace(",", ".")), sign * parseFloat(m[2].replace(",", ".")));
+      }
     });
   });
 
@@ -339,6 +347,13 @@
       $("[data-protein-pct]").textContent = pPct + "%";
       setRing($("[data-protein-ring]"), pPct);
     }
+
+    updateTotals(); // boshlang'ich qiymatlar bo'yicha doira, foiz va "qoldi" yozuvlarini moslash
+    window.hmMealDelta = function (dk, dp) {
+      kcal += dk;
+      protein += dp;
+      updateTotals();
+    };
 
     /* ---- Oynalarni boshqarish ---- */
     var all = [mealModal, askModal, detModal];
@@ -519,6 +534,48 @@
       updateTotals();
     }
   }
+
+  /* ---------- Statistika: raqamlar 0 dan tez o'sib boradi ---------- */
+  (function () {
+    var nums = $$("[data-count]");
+    if (!nums.length) return;
+    function fmt(v, dec) {
+      var s = dec ? v.toFixed(dec) : String(Math.floor(v));
+      var p = s.split(".");
+      p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+      return p.join(".");
+    }
+    function run(el) {
+      var target = parseFloat(el.getAttribute("data-count"));
+      var dec = parseInt(el.getAttribute("data-decimals") || "0", 10);
+      var suf = el.getAttribute("data-suffix") || "";
+      var DUR = 4000, t0 = null;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var k = Math.min(1, (ts - t0) / DUR);
+        var e = 1 - Math.pow(1 - k, 3); // oxirida sekinlashadi
+        el.textContent = fmt(target * e, dec) + suf;
+        if (k < 1) requestAnimationFrame(step);
+        else el.textContent = fmt(target, dec) + suf;
+      }
+      requestAnimationFrame(step);
+    }
+    nums.forEach(function (el) {
+      el.textContent = fmt(0, parseInt(el.getAttribute("data-decimals") || "0", 10)) + (el.getAttribute("data-suffix") || "");
+    });
+    var started = false;
+    function go() {
+      if (started) return;
+      started = true;
+      nums.forEach(run);
+    }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (en.some(function (x) { return x.isIntersecting; })) { io.disconnect(); setTimeout(go, 150); }
+      }, { threshold: 0.35 });
+      io.observe(nums[0].closest(".numbers") || nums[0]);
+    } else go();
+  })();
 
   /* ---------- Hisobotlar: tablar ---------- */
   var DATA = {
@@ -1162,4 +1219,4 @@
 
     body.scrollTop = body.scrollHeight;
   }
-})();
+})(); 
